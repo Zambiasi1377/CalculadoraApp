@@ -330,6 +330,7 @@ class MainActivity : Activity() {
                 val apiUrl = "https://api.github.com/repos/Zambiasi1377/CalculadoraApp/releases/latest"
                 val conn = URL(apiUrl).openConnection() as HttpURLConnection
                 conn.setRequestProperty("Accept", "application/vnd.github+json")
+                conn.setRequestProperty("User-Agent", "CalculadoraApp/1.0")
                 conn.connectTimeout = 5000
                 conn.readTimeout = 5000
 
@@ -394,14 +395,36 @@ class MainActivity : Activity() {
     private fun downloadAndInstall(apkUrl: String) {
         Thread {
             try {
+                var currentUrl = apkUrl
+                var redirects = 0
+                var conn: HttpURLConnection
+                while (true) {
+                    conn = URL(currentUrl).openConnection() as HttpURLConnection
+                    conn.setRequestProperty("User-Agent", "CalculadoraApp/1.0")
+                    conn.setRequestProperty("Accept", "application/octet-stream")
+                    conn.instanceFollowRedirects = false
+                    conn.connectTimeout = 15000
+                    conn.readTimeout = 30000
+                    val code = conn.responseCode
+                    if (code in 300..399 && redirects < 5) {
+                        val loc = conn.getHeaderField("Location") ?: break
+                        currentUrl = if (loc.startsWith("http")) loc else URL(URL(currentUrl), loc).toString()
+                        conn.disconnect()
+                        redirects++
+                    } else {
+                        if (code != 200) throw Exception("HTTP $code em $currentUrl")
+                        break
+                    }
+                }
                 val apkFile = File(cacheDir, "update.apk")
-                URL(apkUrl).openStream().use { input ->
+                conn.inputStream.use { input ->
                     apkFile.outputStream().use { output -> input.copyTo(output) }
                 }
+                conn.disconnect()
                 runOnUiThread { installApk(apkFile) }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Falha no download da atualização.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Falha no download: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
