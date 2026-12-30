@@ -116,6 +116,12 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.btnHistory).setOnClickListener { showHistory() }
         findViewById<TextView>(R.id.btnUpdate).setOnClickListener { checkForUpdates() }
 
+        findViewById<TextView>(R.id.btnConv).setOnClickListener { startActivity(Intent(this, ConversorActivity::class.java)) }
+        findViewById<Button>(R.id.btnQuad).setOnClickListener { showQuadDialog() }
+        findViewById<Button>(R.id.btnMMC).setOnClickListener { showMMCDialog() }
+        findViewById<Button>(R.id.btnMDC).setOnClickListener { showMDCDialog() }
+        findViewById<Button>(R.id.btnR3).setOnClickListener { showR3Dialog() }
+
         tvPreview.setOnLongClickListener {
             copyResult()
             true
@@ -509,6 +515,133 @@ class MainActivity : Activity() {
             .show()
     }
 
+    private fun showQuadDialog() {
+        val layout = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(50, 30, 50, 30)
+        }
+        val etA = android.widget.EditText(this).apply { hint = "a" }
+        val etB = android.widget.EditText(this).apply { hint = "b" }
+        val etC = android.widget.EditText(this).apply { hint = "c" }
+        layout.addView(etA)
+        layout.addView(etB)
+        layout.addView(etC)
+        AlertDialog.Builder(this)
+            .setTitle("ax² + bx + c = 0")
+            .setView(layout)
+            .setPositiveButton("Resolver") { _, _ ->
+                val a = etA.text.toString().toDoubleOrNull()
+                val b = etB.text.toString().toDoubleOrNull()
+                val c = etC.text.toString().toDoubleOrNull()
+                if (a == null || b == null || c == null || a == 0.0) {
+                    toast("Preencha a, b, c (a diferente de 0)")
+                    return@setPositiveButton
+                }
+                val delta = b * b - 4 * a * c
+                val msg = when {
+                    delta < 0 -> "Delta = ${formatNumber(delta)}\nSem raizes reais"
+                    delta == 0.0 -> "Delta = 0\nx = ${formatNumber(-b / (2 * a))}"
+                    else -> {
+                        val sd = Math.sqrt(delta)
+                        "Delta = ${formatNumber(delta)}\nx1 = ${formatNumber((-b + sd) / (2 * a))}\nx2 = ${formatNumber((-b - sd) / (2 * a))}"
+                    }
+                }
+                AlertDialog.Builder(this).setTitle("Raizes").setMessage(msg).setPositiveButton("OK", null).show()
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    private fun showMMCDialog() {
+        val layout = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            setPadding(50, 30, 50, 30)
+        }
+        val et1 = android.widget.EditText(this).apply { hint = "n1" }
+        val et2 = android.widget.EditText(this).apply { hint = "n2" }
+        layout.addView(et1)
+        layout.addView(et2)
+        AlertDialog.Builder(this)
+            .setTitle("MMC (minimo multiplo comum)")
+            .setView(layout)
+            .setPositiveButton("Calcular") { _, _ ->
+                val a = et1.text.toString().toLongOrNull()
+                val b = et2.text.toString().toLongOrNull()
+                if (a == null || b == null || a <= 0 || b <= 0) {
+                    toast("Digite dois positivos")
+                    return@setPositiveButton
+                }
+                val mmc = a * b / gcd(a, b)
+                AlertDialog.Builder(this).setTitle("MMC").setMessage("MMC($a, $b) = $mmc").setPositiveButton("OK", null).show()
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    private fun showMDCDialog() {
+        val layout = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            setPadding(50, 30, 50, 30)
+        }
+        val et1 = android.widget.EditText(this).apply { hint = "n1" }
+        val et2 = android.widget.EditText(this).apply { hint = "n2" }
+        layout.addView(et1)
+        layout.addView(et2)
+        AlertDialog.Builder(this)
+            .setTitle("MDC (maximo divisor comum)")
+            .setView(layout)
+            .setPositiveButton("Calcular") { _, _ ->
+                val a = et1.text.toString().toLongOrNull()
+                val b = et2.text.toString().toLongOrNull()
+                if (a == null || b == null || a <= 0 || b <= 0) {
+                    toast("Digite dois positivos")
+                    return@setPositiveButton
+                }
+                AlertDialog.Builder(this).setTitle("MDC").setMessage("MDC($a, $b) = ${gcd(a, b)}").setPositiveButton("OK", null).show()
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    private fun gcd(a: Long, b: Long): Long {
+        var x = a
+        var y = b
+        while (y != 0L) {
+            val t = x % y
+            x = y
+            y = t
+        }
+        return x
+    }
+
+    private fun showR3Dialog() {
+        val layout = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(50, 30, 50, 30)
+        }
+        val etA = android.widget.EditText(this).apply { hint = "a (ex: 2)" }
+        val etB = android.widget.EditText(this).apply { hint = "b (ex: 4)" }
+        val etC = android.widget.EditText(this).apply { hint = "c (ex: 10)" }
+        layout.addView(etA)
+        layout.addView(etB)
+        layout.addView(etC)
+        AlertDialog.Builder(this)
+            .setTitle("Regra de 3: a/b = c/x")
+            .setView(layout)
+            .setPositiveButton("Calcular") { _, _ ->
+                val a = etA.text.toString().toDoubleOrNull()
+                val b = etB.text.toString().toDoubleOrNull()
+                val c = etC.text.toString().toDoubleOrNull()
+                if (a == null || b == null || c == null || a == 0.0) {
+                    toast("Preencha a, b, c (a diferente de 0)")
+                    return@setPositiveButton
+                }
+                val x = b * c / a
+                AlertDialog.Builder(this).setTitle("x").setMessage("$a/$b = $c/x  =>  x = ${formatNumber(x)}").setPositiveButton("OK", null).show()
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
     private fun checkForUpdates() {
         Thread {
             try {

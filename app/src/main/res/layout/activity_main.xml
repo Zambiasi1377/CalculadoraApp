@@ -25,6 +25,19 @@
             android:background="@drawable/btn_top"
             android:clickable="true"
             android:focusable="true" />
+        <TextView
+            android:id="@+id/btnConv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="Conv"
+            android:textColor="#94A3B8"
+            android:textSize="13sp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:background="@drawable/btn_top"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:id="@+id/btnHistory"
@@ -142,7 +155,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:columnCount="4"
-        android:rowCount="4"
+        android:rowCount="5"
         android:visibility="gone">
 
         <Button android:id="@+id/btnLParen" android:text="(" style="@style/BtnSci" />
@@ -164,6 +177,11 @@
         <Button android:id="@+id/btnInv" android:text="1/x" style="@style/BtnSci" />
         <Button android:id="@+id/btnRand" android:text="rand" style="@style/BtnSci" />
         <Button android:id="@+id/btnToggleSign" android:text="±" style="@style/BtnSci" />
+
+        <Button android:id="@+id/btnQuad" android:text="2º" style="@style/BtnSci" />
+        <Button android:id="@+id/btnMMC" android:text="MMC" style="@style/BtnSci" />
+        <Button android:id="@+id/btnMDC" android:text="MDC" style="@style/BtnSci" />
+        <Button android:id="@+id/btnR3" android:text="R3" style="@style/BtnSci" />
     </GridLayout>
 
     <GridLayout
