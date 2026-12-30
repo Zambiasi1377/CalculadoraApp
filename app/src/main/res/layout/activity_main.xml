@@ -3,46 +3,107 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@drawable/bg_screen"
+    android:padding="12dp"
+    android:fitsSystemWindows="true">
 
-    <EditText
-        android:id="@+id/display"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:inputType="none"
-        android:textSize="32sp"
+        android:orientation="horizontal"
         android:gravity="end"
-        android:cursorVisible="false"
-        android:focusable="false"
-        android:background="@android:drawable/edit_text" />
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/btnHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Histórico"
+            android:textColor="#94A3B8"
+            android:textSize="13sp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:background="@drawable/btn_top"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/btnUpdate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Atualizar"
+            android:textColor="#94A3B8"
+            android:textSize="13sp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:background="@drawable/btn_top"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="bottom|end"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/expression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="#94A3B8"
+            android:textSize="20sp"
+            android:singleLine="true"
+            android:ellipsize="start" />
+
+        <TextView
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="#A5B4FC"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp"
+            android:singleLine="true"
+            android:ellipsize="start" />
+    </LinearLayout>
 
     <GridLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:columnCount="4"
         android:rowCount="5"
-        android:layout_marginTop="16dp">
+        android:layout_marginTop="8dp">
 
-        <Button android:id="@+id/btn7"   android:text="7" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btn8"   android:text="8" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btn9"   android:text="9" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btnDiv" android:text="/" android:layout_columnWeight="1" android:layout_height="72dp" />
+        <Button android:id="@+id/btnC"       android:text="C" style="@style/BtnFunc" />
+        <Button android:id="@+id/btnSqrt"    android:text="√" style="@style/BtnFunc" />
+        <Button android:id="@+id/btnPercent" android:text="%" style="@style/BtnFunc" />
+        <Button android:id="@+id/btnDiv"     android:text="÷" style="@style/BtnOp" />
 
-        <Button android:id="@+id/btn4"   android:text="4" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btn5"   android:text="5" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btn6"   android:text="6" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btnMul" android:text="*" android:layout_columnWeight="1" android:layout_height="72dp" />
+        <Button android:id="@+id/btn7" android:text="7" style="@style/BtnDigit" />
+        <Button android:id="@+id/btn8" android:text="8" style="@style/BtnDigit" />
+        <Button android:id="@+id/btn9" android:text="9" style="@style/BtnDigit" />
+        <Button android:id="@+id/btnMul" android:text="×" style="@style/BtnOp" />
 
-        <Button android:id="@+id/btn1"   android:text="1" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btn2"   android:text="2" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btn3"   android:text="3" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btnSub" android:text="-" android:layout_columnWeight="1" android:layout_height="72dp" />
+        <Button android:id="@+id/btn4" android:text="4" style="@style/BtnDigit" />
+        <Button android:id="@+id/btn5" android:text="5" style="@style/BtnDigit" />
+        <Button android:id="@+id/btn6" android:text="6" style="@style/BtnDigit" />
+        <Button android:id="@+id/btnSub" android:text="−" style="@style/BtnOp" />
 
-        <Button android:id="@+id/btn0"   android:text="0" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btnDot" android:text="." android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btnEq"  android:text="=" android:layout_columnWeight="1" android:layout_height="72dp" />
-        <Button android:id="@+id/btnAdd" android:text="+" android:layout_columnWeight="1" android:layout_height="72dp" />
+        <Button android:id="@+id/btn1" android:text="1" style="@style/BtnDigit" />
+        <Button android:id="@+id/btn2" android:text="2" style="@style/BtnDigit" />
+        <Button android:id="@+id/btn3" android:text="3" style="@style/BtnDigit" />
+        <Button android:id="@+id/btnAdd" android:text="+" style="@style/BtnOp" />
 
-        <Button android:id="@+id/btnC"   android:text="C" android:layout_columnSpan="4" android:layout_columnWeight="1" android:layout_height="72dp" />
+        <Button android:id="@+id/btn0" android:text="0" style="@style/BtnDigit" />
+        <Button android:id="@+id/btnDot" android:text="." style="@style/BtnDigit" />
+        <Button android:id="@+id/btnBack" android:text="⌫" style="@style/BtnFunc" />
+        <Button android:id="@+id/btnEq" android:text="=" style="@style/BtnEqual" />
     </GridLayout>
 </LinearLayout>

@@ -3,16 +3,16 @@ plugins {
 }
 
 android {
-    namespace = "com.example.calculadora"
+    namespace = "com.zambiasi.calculadora"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "com.example.calculadora"
+        applicationId = "com.zambiasi.calculadora"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     buildTypes {
@@ -28,5 +28,5 @@ android {
 }
 
 dependencies {
-    // Sem AndroidX, sem Compose - apenas framework
+    implementation("androidx.core:core-ktx:1.16.0")
 }
