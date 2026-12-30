@@ -197,6 +197,23 @@ class MainActivity : Activity() {
         val numStr = currentNumber()
         if (numStr.isEmpty()) return
         val num = numStr.toDoubleOrNull() ?: return
+        val idx = lastOperatorIndex()
+        if (idx >= 0) {
+            val op = expression[idx]
+            val beforeOp = expression.substring(0, idx)
+            if (op == '+' || op == '\u2212') {
+                val first = evaluate(beforeOp)
+                if (first != null) {
+                    val computed = first * num / 100.0
+                    expression.clear()
+                    expression.append(beforeOp)
+                    expression.append(op)
+                    expression.append(formatNumber(computed))
+                    updateDisplay()
+                    return
+                }
+            }
+        }
         val pct = num / 100.0
         val prefix = expression.substring(0, expression.length - numStr.length)
         expression.clear()
