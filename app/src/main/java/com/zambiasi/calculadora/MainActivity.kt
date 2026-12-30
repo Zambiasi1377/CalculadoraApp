@@ -348,8 +348,8 @@ class MainActivity : Activity() {
                 val conn = URL(apiUrl).openConnection() as HttpURLConnection
                 conn.setRequestProperty("Accept", "application/vnd.github+json")
                 conn.setRequestProperty("User-Agent", "CalculadoraApp/1.0")
-                conn.connectTimeout = 5000
-                conn.readTimeout = 5000
+                conn.connectTimeout = 15000
+                conn.readTimeout = 15000
 
                 if (conn.responseCode != 200) {
                     runOnUiThread {
@@ -382,7 +382,7 @@ class MainActivity : Activity() {
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Não foi possível verificar atualizações.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Erro: ${e.javaClass.simpleName}: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
